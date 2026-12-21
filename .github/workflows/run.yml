@@ -1,40 +1,41 @@
-name: Dagelijkse Garmin AI Wielercoach
+name: Garmin AI Wielercoach 2027
 
 on:
   schedule:
-    - cron: '30 4 * * *'
-
+    - cron: '30 4 * * *'    # dagelijkse check (05:30 winter / 06:30 zomer)
+    - cron: '0 18 * * 0'    # zondag weekschema (19:00 winter / 20:00 zomer)
   workflow_dispatch:
     inputs:
       modus:
-        description: 'Analyse type'
+        description: 'Type'
         required: true
-        default: 'dagadvies'
+        default: 'dag_check'
         type: choice
         options:
-          - dagadvies
+          - dag_check
           - week_schema
-          - maandplan
-          - race_readiness
-          - conditie_evolutie
-          - seizoen_plan
-
+          - seizoen_overzicht
       feedback:
-        description: 'Subjectieve feedback: vermoeidheid, pijn, benen, motivatie, slaapgevoel'
+        description: 'Hoe voel je je? (bv. zware benen, slecht geslapen, pijn voet, ziek)'
         required: false
-        default: 'Geen actuele subjectieve feedback opgegeven.'
+        default: ''
         type: string
-
-      extra_context:
-        description: 'Extra context, bijvoorbeeld gewenste maand, weinig tijd, materiaal, avondwedstrijd, groepsrit of reisdag'
+      ftp:
+        description: 'Nieuwe FTP na test (leeg = laatst gekende waarde)'
         required: false
         default: ''
         type: string
 
+permissions:
+  contents: write
+
+concurrency:
+  group: coach
+  cancel-in-progress: false
+
 jobs:
   run-coach:
     runs-on: ubuntu-latest
-
     steps:
       - uses: actions/checkout@v4
 
@@ -46,26 +47,32 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/.garminconnect
-          key: garmin-tokens-v5-${{ runner.os }}
+          key: garmin-tokens-v5-${{ runner.os }}-${{ github.run_id }}
           restore-keys: |
-            garmin-tokens-v5-
+            garmin-tokens-v5-${{ runner.os }}-
 
       - name: Installeer dependencies
-        run: pip install garminconnect google-genai
+        run: pip install garminconnect google-genai matplotlib
 
-      - name: Run Coach
+      - name: Run coach
         env:
           GITHUB_EVENT_NAME: ${{ github.event_name }}
-          CHOSEN_MODUS: ${{ github.event.inputs.modus }}
+          SCHEDULE_CRON: ${{ github.event.schedule }}
+          MODUS: ${{ github.event.inputs.modus }}
           USER_FEEDBACK: ${{ github.event.inputs.feedback }}
-          EXTRA_CONTEXT: ${{ github.event.inputs.extra_context }}
-
+          FTP_OVERRIDE: ${{ github.event.inputs.ftp }}
           GARMIN_EMAIL: ${{ secrets.GARMIN_EMAIL }}
           GARMIN_WACHTWOORD: ${{ secrets.GARMIN_WACHTWOORD }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-
           GMAIL_ADRES: ${{ secrets.GMAIL_ADRES }}
           GMAIL_APP_WACHTWOORD: ${{ secrets.GMAIL_APP_WACHTWOORD }}
           EMAIL_ONTVANGER: ${{ secrets.EMAIL_ONTVANGER }}
-
         run: python coach.py
+
+      - name: Bewaar geheugen (state.json)
+        if: always()
+        run: |
+          git config user.name "coach-bot"
+          git config user.email "coach-bot@users.noreply.github.com"
+          git add state.json || true
+          git diff --cached --quiet || (git commit -m "coach state $(date -u +%F)" && git push)
