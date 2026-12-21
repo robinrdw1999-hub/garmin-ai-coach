@@ -29,13 +29,10 @@ on:
 permissions:
   contents: write
 
-concurrency:
-  group: coach
-  cancel-in-progress: false
-
 jobs:
   run-coach:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
 
@@ -75,4 +72,4 @@ jobs:
           git config user.name "coach-bot"
           git config user.email "coach-bot@users.noreply.github.com"
           git add state.json || true
-          git diff --cached --quiet || (git commit -m "coach state $(date -u +%F)" && git push)
+          git diff --cached --quiet || (git commit -m "coach state $(date -u +%F)" && git pull --rebase && git push)
