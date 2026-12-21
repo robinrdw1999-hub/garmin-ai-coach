@@ -38,7 +38,7 @@ jobs:
 
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
+          python-version: '3.12'
 
       - name: Herstel Garmin tokens uit cache (meest recente)
         uses: actions/cache@v4
@@ -54,12 +54,15 @@ jobs:
         run: |
           mkdir -p ~/.garminconnect
           chmod 700 ~/.garminconnect
-          if [ -z "$(ls -A ~/.garminconnect 2>/dev/null)" ] && [ -n "$GARMIN_TOKENS" ]; then
+          if [ -n "$(ls -A ~/.garminconnect 2>/dev/null)" ]; then
+            echo "Tokens gevonden in cache: $(ls ~/.garminconnect)"
+          elif [ -n "$GARMIN_TOKENS" ]; then
             printf '%s' "$GARMIN_TOKENS" > ~/.garminconnect/garmin_tokens.json
             chmod 600 ~/.garminconnect/garmin_tokens.json
             echo "Tokens geladen uit secret GARMIN_TOKENS"
           else
-            echo "Tokens uit cache gebruikt (of geen secret ingesteld)"
+            echo "::error::Geen Garmin-tokens: cache is leeg en secret GARMIN_TOKENS ontbreekt. Maak eerst de tokens aan."
+            exit 1
           fi
 
       - name: Installeer dependencies
