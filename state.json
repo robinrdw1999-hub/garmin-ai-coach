@@ -88,6 +88,13 @@
       ]
     }
   },
-  "dagchecks": {},
+  "dagchecks": {
+    "2026-12-22": {
+      "niveau": 0,
+      "punten": 0,
+      "redenen": [],
+      "aangepast": false
+    }
+  },
   "ftp_manueel": null
 }
