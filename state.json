@@ -106,6 +106,14 @@
       "punten": 0,
       "redenen": [],
       "aangepast": false
+    },
+    "2026-12-25": {
+      "niveau": 0,
+      "punten": 1,
+      "redenen": [
+        "rusthartslag 57 (+5 t.o.v. mediaan 52)"
+      ],
+      "aangepast": false
     }
   },
   "ftp_manueel": null
