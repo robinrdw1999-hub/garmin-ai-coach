@@ -86,6 +86,93 @@
           "tss": 38
         }
       ]
+    },
+    "2026-12-28": {
+      "maandag": "2026-12-28",
+      "fase": "Herinstap",
+      "blokweek": 2,
+      "herstelweek": false,
+      "ctl_start": 28.5,
+      "tsb_start": -1.5,
+      "vorige_week_tss": 267,
+      "doel_tss": 325,
+      "gepland_tss": 310,
+      "gepland_uren": 6.9,
+      "ftp": 281,
+      "redenen": [],
+      "dagen": [
+        {
+          "datum": "2026-12-28",
+          "dag": "maandag",
+          "rol": "z2",
+          "titel": "Duur Z2",
+          "inhoud": "Rustig @ 169-202 W, cadans 85-95.",
+          "duur_min": 70,
+          "tss": 49
+        },
+        {
+          "datum": "2026-12-29",
+          "dag": "dinsdag",
+          "rol": "q1",
+          "titel": "Tempo",
+          "inhoud": "Opwarmen 15', 3x10' @ 225-239 W, 5' rustig ertussen, cadans 85-95. Stop bij voetklachten.",
+          "duur_min": 60,
+          "tss": 65,
+          "kracht": {
+            "titel": "Kracht (voetvriendelijk)",
+            "inhoud": "Glute bridge, Romanian deadlift licht, core (plank, dead bug), bovenlichaam. 2-3 sets x 10-12. Geen sprongen of zware belasting op de voorvoet zonder akkoord van je kinesist."
+          }
+        },
+        {
+          "datum": "2026-12-30",
+          "dag": "woensdag",
+          "rol": "rust",
+          "titel": "Rustdag",
+          "inhoud": "Volledige rust. Wandelen of mobiliteit mag.",
+          "duur_min": 0,
+          "tss": 0
+        },
+        {
+          "datum": "2026-12-31",
+          "dag": "donderdag",
+          "rol": "z2",
+          "titel": "Duur Z2",
+          "inhoud": "Rustig @ 169-202 W, cadans 85-95.",
+          "duur_min": 70,
+          "tss": 49
+        },
+        {
+          "datum": "2027-01-01",
+          "dag": "vrijdag",
+          "rol": "herstel",
+          "titel": "Herstelrit",
+          "inhoud": "Zeer rustig @ < 155 W. Mag ook rust zijn bij twijfel.",
+          "duur_min": 50,
+          "tss": 25,
+          "kracht": {
+            "titel": "Kracht (voetvriendelijk)",
+            "inhoud": "Glute bridge, Romanian deadlift licht, core (plank, dead bug), bovenlichaam. 2-3 sets x 10-12. Geen sprongen of zware belasting op de voorvoet zonder akkoord van je kinesist."
+          }
+        },
+        {
+          "datum": "2027-01-02",
+          "dag": "zaterdag",
+          "rol": "lang",
+          "titel": "Lange duurrit",
+          "inhoud": "@ 174-211 W. Eten vanaf het eerste uur (60-80 g koolhydraten/uur).",
+          "duur_min": 95,
+          "tss": 73
+        },
+        {
+          "datum": "2027-01-03",
+          "dag": "zondag",
+          "rol": "z2",
+          "titel": "Duur Z2",
+          "inhoud": "Rustig @ 169-202 W, cadans 85-95.",
+          "duur_min": 70,
+          "tss": 49
+        }
+      ]
     }
   },
   "dagchecks": {
