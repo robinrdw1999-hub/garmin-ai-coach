@@ -213,6 +213,14 @@
       "punten": 0,
       "redenen": [],
       "aangepast": false
+    },
+    "2026-12-28": {
+      "niveau": 0,
+      "punten": 1,
+      "redenen": [
+        "slaapscore 47"
+      ],
+      "aangepast": false
     }
   },
   "ftp_manueel": null
